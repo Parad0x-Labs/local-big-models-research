@@ -1,0 +1,19 @@
+section,model,engine,quant,file_gib,placement,config,decode_tok_s,notes
+resident,Qwen3-30B-A3B,Ollama 0.40.14,Q4_K_M,18.2,16.7 GiB GPU,num_ctx 8192,30.2,median of 6 (29.5-30.8)
+resident,Qwen3-30B-A3B,Ollama 0.40.14,Q3_K_M,13.6,all GPU,num_ctx 8192,29.4-31.4,6 runs
+resident,Qwen3-30B-A3B,llama.cpp b9690,Q4_K_M,18.2,mostly GPU,ngl 45,34.6,median of 6
+resident,Qwen3-30B-A3B,MLX 0.32.4,3-bit,13.5,GPU,default,23-26,600 tokens
+resident,Qwen3.6-35B-A3B,llama.cpp b12284,UD-Q3_K_M,15.8,all GPU,plain,29.8-29.9,quiet machine
+context,Qwen3-30B-A3B,Ollama 0.40.14,Q3_K_M,14.4,all GPU,num_ctx 8192 full prompt 6265,27.1,prefill 253 tok/s
+context,Qwen3-30B-A3B,Ollama 0.40.14,Q3_K_M,15.2,all GPU,num_ctx 16384 full prompt 12706,19.6,prefill 172 tok/s
+context,Qwen3-30B-A3B,Ollama 0.40.14,Q3_K_M,16.5,all GPU,num_ctx 32768 full prompt 25633,16.7,prefill 129 tok/s
+context,Qwen3-30B-A3B,Ollama 0.40.14,Q4_K_M,42.5,swap,default num_ctx 262144,0.5,context reservation pushed model to swap
+split,Qwen3-30B-A3B,llama.cpp patched,Q4_K_M,,hot set + cold on CPU,v2 kernels,4.57,v1 1.08
+split,Qwen3.5-35B-A3B,llama.cpp patched,Q3_K_M,,cold on CPU,hot 64,14.31,all-GPU reference 17.90
+split,Qwen3-Next-80B-A3B,llama.cpp patched,Q3_K_M,36.5,split,split99,3.51-4.25,prefill +34%
+streamed,Qwen3-Next-80B-A3B,llama.cpp b9690,Q3_K_M,36.5,CPU mmap from SSD,stock (repack),1.07,14.6 GB repack buffer swapped
+streamed,Qwen3-Next-80B-A3B,llama.cpp b9690,Q3_K_M,36.5,CPU mmap from SSD,--no-repack 4 threads,14.8,runs 13.07/14.85/14.80
+streamed,Qwen3-Next-80B-A3B,llama.cpp b9690,Q3_K_M,36.5,CPU mmap from SSD,--no-repack 6 threads,14.5-15.6,10 runs
+streamed,Qwen3-Next-80B-A3B,llama.cpp b9690,Q3_K_M,36.5,CPU mmap from SSD,--no-repack + mincore residency,12.0,
+streamed,Qwen3-Next-80B-A3B,llama.cpp b9690,Q3_K_M,36.5,CPU mmap from SSD,--no-repack + next-layer prefetch,8.7-14.7,worse than plain
+streamed,Qwen3-Next-80B-A3B,llama.cpp patched,Q3_K_M,36.5,wired hot 64,lazy load,1.92,unstable desktop
