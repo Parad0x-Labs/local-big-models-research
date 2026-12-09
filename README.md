@@ -94,6 +94,6 @@ SSD reads (F_NOCACHE): a 16 KiB read takes 0.055 ms at queue depth 1 (0.018 ms a
 One machine (24 GB M4). We did not measure 8 GB or 16 GB machines, Intel Macs, Linux page-cache behaviour, power draw or thermals. Conditions matter: memory pressure from other apps changed CPU-path speeds by up to 2.3x, so every number above is a median of repeats under recorded swap levels.
 
 ## Data
-`data/results.csv` has the decode numbers above, one row per configuration.
+`data/results.csv` has the decode numbers above, one row per configuration. How each was measured, with commands: [METHODS.md](METHODS.md). Scripts: [scripts/](scripts).
 
 Built by Parad0x Labs as part of [VOOL](https://github.com/Parad0x-Labs/vool). MIT licensed.
